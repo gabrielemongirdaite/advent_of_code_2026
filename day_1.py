@@ -11,6 +11,7 @@ def read_file(file_name):
 
 
 start_time = time.time()
+
 g1 = read_file('input_day1.txt')
 print('1st part answer: ' + str())
 print("--- %s seconds for 1st part---" % (time.time() - start_time))
