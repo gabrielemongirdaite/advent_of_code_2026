@@ -164,36 +164,9 @@ for i in range(0, 20):
 print('1st part answer: ' + str(exact))
 print("--- %s seconds for 1st part---" % (time.time() - start_time))
 
-# start_time = time.time()
-# instructions = read_file('input_day7.txt')
-# g = create_graph(instructions)
-# g1, g2 = (g.subgraph(c) for c in nx.connected_components(g))
-# if "X" in g1:
-#     g_adjusted = g1
-# else:
-#     g_adjusted = g2
-#
-# smaller_instructions = []
-# exact = []
-# btwn = []
-# frm = []
-# nodes = []
-# for i in g_adjusted:
-#     for ind, j in enumerate(instructions[3]):
-#         for k in instructions[4][ind]:
-#             if i == k:
-#                 exact, btwn, frm, nodes = split_instructions(j, exact, btwn, frm, nodes)
-#
-# for i in range(0, 20):
-#     deleted_points = []
-#     g_d = create_digraph(exact, btwn, frm)
-#     od, id = find_out_in_degree(g_d)
-#     print(od)
-#     for i in od:
-#         if od[i] == 0:
-#             exact, frm, btwn, deleted_points = update_point(i, g_d, exact, frm, btwn, od, deleted_points)
-#
-# print('2nd part answer: ' + str(exact))
+start_time = time.time()
+
+print('2nd part answer: ' + str())
 print("--- %s seconds for 2nd part---" % (time.time() - start_time))
 
 # # 2. Draw the graph (with_labels=True is the default here)

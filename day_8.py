@@ -15,13 +15,25 @@ print('1st part answer: ' + seed[password_start - 1:password_start - 1 + passwor
 print("--- %s seconds for 1st part---" % (time.time() - start_time))
 
 start_time = time.time()
-seed = "abcde"
-password_start = 60
-password_length = 8
+seed = "fstqncjw"
+password_start = 1630
+password_length = 16
 
 
-print(int(-1+math.sqrt(1+8*100000000000060))/2)
+def get_seed(n):
+    if n < len(seed):
+        return n
+    else:
+        step = math.ceil((-1 + math.sqrt(1 + 8 * (n - len(seed)))) / 2)
+        ending_index = step * (step + 1) / 2 + len(seed)
+        distance = step - (ending_index - n)
+        return get_seed(2 * step - distance)
 
 
-print('2nd part answer: ' + seed[password_start - 1:password_start - 1 + password_length])
+answer = ''
+for i in range(1630 + 100000000000000, 1630 + 16 + 100000000000000):
+    ind = get_seed(i)
+    answer += seed[int(ind) - 1]
+
+print('2nd part answer: ' + answer)
 print("--- %s seconds for 2nd part---" % (time.time() - start_time))
