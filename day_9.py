@@ -109,6 +109,26 @@ for i in js:
 print('1st part answer: ' + str(cost))
 print("--- %s seconds for 1st part---" % (time.time() - start_time))
 
+for y in range(0, 141):
+    row = ''
+    for x in range(0, 141):
+        if (x, y) in empty:
+            row += '.'
+        elif (x, y) in Is:
+            row += '|'
+        elif (x, y) in sevens:
+            row += '7'
+        elif (x, y) in dashes:
+            row += '-'
+        elif (x, y) in js:
+            row += 'J'
+        elif (x, y) in ls:
+            row += 'L'
+        elif (x, y) in fs:
+            row += 'F'
+        elif (x, y) in obstruction:
+            row += '#'
+    print(row)
 start_time = time.time()
 print('2nd part answer: ' + str())
 print("--- %s seconds for 2nd part---" % (time.time() - start_time))
